@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('rooms', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('branch_room_type_id')->constrained();
+            $table->string('room_number');
+            $table->unsignedSmallInteger('floor')->nullable();
+            $table->string('operational_status')->default('available'); // available|occupied|dirty|clean|out_of_order
+            $table->unique(['branch_room_type_id', 'room_number']);
             $table->timestamps();
         });
     }

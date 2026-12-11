@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('guests', function (Blueprint $table) {
             $table->id();
+            $table->string('guest_number')->unique();
+            $table->string('first_name');
+            $table->string('last_name');
+            $table->string('email')->nullable()->index();
+            $table->string('phone')->nullable()->index();
             $table->timestamps();
         });
     }

@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('user_roles', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('role');
+            $table->json('permissions');
+            $table->foreignId('branch_id')->nullable()->constrained();
+            $table->boolean('organization_wide')->default(false);
             $table->timestamps();
         });
     }
